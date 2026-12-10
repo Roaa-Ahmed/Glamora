@@ -10,7 +10,7 @@ import { useI18n } from "@/lib/i18n"
 
 const showcaseProducts = [
   { id: 1, image: "/luxury-makeup-collection-with-lipsticks-and-eyesha.webp", href: "/categories/makeup-beauty" },
-  { id: 2, image: "/modern-fashion-clothing-display-with-trendy-outfit.webp", href: "/categories/fashion-clothing" },
+  { id: 2, image: "/elegant-designer-dress-collection.webp", href: "/categories/fashion-clothing" },
   { id: 3, image: "/modern-electronics-and-gadgets-display-with-smartp.webp", href: "/categories/electronics" },
   { id: 4, image: "/sports-equipment-and-fitness-gear-display-with-sne.webp", href: "/#categories" },
 ]
@@ -35,15 +35,18 @@ export default function ProductShowcase() {
   }
 
   return (
-    <section className="relative min-h-[70vh] sm:min-h-[75vh] overflow-hidden bg-gradient-to-br from-card to-background">
-      <div className="absolute inset-0">
+    <section className="relative overflow-hidden bg-gradient-to-br from-card to-background">
+      {/* Slides share one grid cell so the section is always as tall as the tallest slide
+          (previously they were absolutely positioned, so the section stayed at 70vh and
+          clipped the eyebrow, heading and image on short/phone viewports). */}
+      <div className="grid min-h-[70vh] content-center sm:min-h-[75vh]">
         {showcaseProducts.map((product, index) => {
           const copy = t.hero[index]
           return (
             <div
               key={product.id}
               aria-hidden={index !== currentSlide}
-              className={`absolute inset-0 transition-all duration-1000 ease-in-out ${
+              className={`col-start-1 row-start-1 transition-all duration-1000 ease-in-out ${
                 index === currentSlide
                   ? "opacity-100 transform translate-x-0"
                   : index < currentSlide
@@ -51,7 +54,7 @@ export default function ProductShowcase() {
                     : "opacity-0 transform translate-x-full"
               }`}
             >
-              <div className="container mx-auto px-3 sm:px-4 h-full flex items-center py-8 sm:py-10">
+              <div className="container mx-auto px-3 sm:px-4 h-full flex items-center pt-8 pb-16 sm:py-10">
                 <div className="grid gap-8 md:grid-cols-2 md:gap-10 lg:gap-12 items-center w-full">
                   <div className="space-y-5 sm:space-y-6 animate-fade-in text-center md:text-start">
                     <div className="space-y-2">
@@ -97,7 +100,7 @@ export default function ProductShowcase() {
         variant="outline"
         size="icon"
         aria-label={t.a11y.previousSlide}
-        className="absolute start-4 top-1/2 transform -translate-y-1/2 bg-background/80 backdrop-blur-sm border-border hover:bg-background"
+        className="absolute start-4 bottom-4 transform bg-background/80 backdrop-blur-sm border-border hover:bg-background sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2"
         onClick={isRtl ? nextSlide : prevSlide}
       >
         <ChevronLeft className="w-5 h-5" />
@@ -106,7 +109,7 @@ export default function ProductShowcase() {
         variant="outline"
         size="icon"
         aria-label={t.a11y.nextSlide}
-        className="absolute end-4 top-1/2 transform -translate-y-1/2 bg-background/80 backdrop-blur-sm border-border hover:bg-background"
+        className="absolute end-4 bottom-4 transform bg-background/80 backdrop-blur-sm border-border hover:bg-background sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2"
         onClick={isRtl ? prevSlide : nextSlide}
       >
         <ChevronRight className="w-5 h-5" />
