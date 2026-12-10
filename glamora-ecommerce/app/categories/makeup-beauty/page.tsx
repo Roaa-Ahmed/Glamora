@@ -45,14 +45,14 @@ export default function CategoryPage() {
       <Header />
 
       {/* Hero */}
-      <section className="relative h-[60vh] min-h-[440px] overflow-hidden bg-gradient-to-br from-card to-background">
+      <section className="relative grid min-h-[440px] content-center overflow-hidden bg-gradient-to-br from-card to-background sm:min-h-[60vh]">
         <div className="absolute inset-0 bg-gradient-to-r from-background/60 to-transparent" />
 
         {hero.map((copy, index) => (
           <div
             key={copy.title}
             aria-hidden={index !== currentSlide}
-            className={`absolute inset-0 transition-all duration-1000 ease-in-out ${
+            className={`col-start-1 row-start-1 transition-all duration-1000 ease-in-out ${
               index === currentSlide
                 ? "opacity-100 transform translate-x-0"
                 : index < currentSlide
@@ -60,7 +60,7 @@ export default function CategoryPage() {
                   : "opacity-0 transform translate-x-full"
             }`}
           >
-            <div className="container mx-auto px-4 h-full flex items-center">
+            <div className="container mx-auto px-4 h-full flex items-center pt-8 pb-16 sm:py-0">
               <div className="grid md:grid-cols-2 gap-12 items-center w-full">
                 <div className="space-y-6 z-10 relative">
                   <div className="space-y-2">
@@ -101,7 +101,7 @@ export default function CategoryPage() {
           variant="outline"
           size="icon"
           aria-label={t.a11y.previousSlide}
-          className="absolute start-4 top-1/2 transform -translate-y-1/2 bg-background/80 backdrop-blur-sm"
+          className="absolute start-4 bottom-4 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 bg-background/80 backdrop-blur-sm"
           onClick={isRtl ? nextSlide : prevSlide}
         >
           <ChevronLeft className="w-5 h-5" />
@@ -110,7 +110,7 @@ export default function CategoryPage() {
           variant="outline"
           size="icon"
           aria-label={t.a11y.nextSlide}
-          className="absolute end-4 top-1/2 transform -translate-y-1/2 bg-background/80 backdrop-blur-sm"
+          className="absolute end-4 bottom-4 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 bg-background/80 backdrop-blur-sm"
           onClick={isRtl ? prevSlide : nextSlide}
         >
           <ChevronRight className="w-5 h-5" />
